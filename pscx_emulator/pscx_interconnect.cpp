@@ -3,7 +3,7 @@
 
 #include "pscx_interconnect.h"
 
-Interconnect::Interconnect(Bios bios, HardwareType hardwareType, const Disc* disc) :
+Interconnect::Interconnect(const Bios& bios, HardwareType hardwareType, const Disc* disc) :
 	m_irqState(new InterruptState),
 	m_bios(new Bios(bios)),
 	m_ram(new Ram),
@@ -71,7 +71,7 @@ Instruction Interconnect::load(TimeKeeper& timeKeeper, uint32_t addr)
 
 	if (EXPANSION_2.contains(targetPeripheralAddress, offset))
 	{
-		return Instruction(~0, Instruction::INSTRUCTION_STATUS_NOT_IMPLEMENTED);
+		return Instruction(~0, Instruction::InstructionStatus::INSTRUCTION_STATUS_NOT_IMPLEMENTED);
 	}
 
 	if (IRQ_CONTROL.contains(targetPeripheralAddress, offset))
@@ -81,7 +81,7 @@ Instruction Interconnect::load(TimeKeeper& timeKeeper, uint32_t addr)
 		{
 			irqControlValue = m_irqState->getInterruptStatus();
 		}
-		else if (offset = 0x4)
+		else if (offset == 0x4)
 		{
 			irqControlValue = m_irqState->getInterruptMask();
 		}
@@ -119,7 +119,7 @@ Instruction Interconnect::load(TimeKeeper& timeKeeper, uint32_t addr)
 	}
 
 	LOG("Unhandled fetch32 at address 0x" << std::hex << addr);
-	return Instruction(~0, Instruction::INSTRUCTION_STATUS_UNHANDLED_FETCH);
+	return Instruction(~0, Instruction::InstructionStatus::INSTRUCTION_STATUS_UNHANDLED_FETCH);
 }
 
 template Instruction Interconnect::load<uint32_t>(TimeKeeper&, uint32_t);
@@ -552,7 +552,7 @@ Instruction Interconnect::loadInstruction(uint32_t pc)
 	}
 
 	LOG("Unhandled instruction load at address 0x" << std::hex << pc);
-	return Instruction(~0, Instruction::INSTRUCTION_STATUS_UNHANDLED_FETCH);
+	return Instruction(~0, Instruction::InstructionStatus::INSTRUCTION_STATUS_UNHANDLED_FETCH);
 }
 
 template Instruction Interconnect::loadInstruction<uint32_t>(uint32_t);
@@ -562,7 +562,7 @@ InterruptState Interconnect::getIrqState() const
 	return *m_irqState;
 }
 
-std::vector<Profile*> Interconnect::getPadProfiles()
+std::vector<Profile*> Interconnect::getPadProfiles() const
 {
 	return m_padMemCard->getPadProfiles();
 }

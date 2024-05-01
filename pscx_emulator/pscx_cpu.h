@@ -40,7 +40,7 @@ struct Cpu
 		m_outRegs[0] = 0x0;
 	}
 
-	enum InstructionType
+	enum class InstructionType
 	{
 		INSTRUCTION_TYPE_LUI,
 		INSTRUCTION_TYPE_ORI,
@@ -132,7 +132,7 @@ struct Cpu
 	const uint32_t* getRegistersPtr() const;
 	const std::vector<uint32_t>& getInstructionsDump() const;
 
-	std::vector<Profile*> getPadProfiles();
+	std::vector<Profile*> getPadProfiles() const;
 
 private:
 	struct RegisterData

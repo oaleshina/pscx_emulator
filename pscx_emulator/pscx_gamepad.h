@@ -3,7 +3,7 @@
 #include <algorithm>
 
 // GamePad types supported by the emulator
-enum Type
+enum class Type
 {
 	// No gamepad connected
 	TYPE_DISCONNECTED,
@@ -29,7 +29,7 @@ enum Button
 	BUTTON_SQUARE = 15
 };
 
-enum ButtonState
+enum class ButtonState
 {
 	BUTTON_STATE_PRESSED,
 	BUTTON_STATE_RELEASED
@@ -80,7 +80,7 @@ struct GamePad
 	std::pair<uint8_t, bool> sendCommand(uint8_t cmd);
 
 	// Return a mutable reference to the underlying gamepad Profile
-	Profile& getProfile();
+	Profile* getProfile() const;
 
 private:
 	// Gamepad profile

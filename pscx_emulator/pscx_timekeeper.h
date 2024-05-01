@@ -2,12 +2,13 @@
 
 #include <cstdint>
 #include <climits>
+#include <cassert>
 
 using Cycles = uint64_t;
 
 // List of all peripherals requiring a TimeSheet. The value of the
 // enum is used as the index in the table.
-enum Peripheral
+enum class Peripheral
 {
 	// Graphics Processing Unit
 	PERIPHERAL_GPU = 0,
@@ -19,6 +20,11 @@ enum Peripheral
 	// CD-ROM controller
 	PERIPHERAL_CDROM
 };
+
+inline uint64_t getPeripheralCode(Peripheral peripheral)
+{
+	return static_cast<uint64_t>(peripheral);
+}
 
 // Struct used to keep track of individual peripherals
 struct TimeSheet
@@ -92,8 +98,8 @@ struct FracCycles
 
 	static FracCycles fromF32(float value)
 	{
-		float precision = (float)(1UL << FracCycles::fracBits());
-		return (FracCycles)FracCycles(static_cast<Cycles>(value * precision));
+		uint64_t precision = 1ULL << FracCycles::fracBits();
+		return FracCycles(static_cast<Cycles>((double)value * precision));
 	}
 
 	static FracCycles fromCycles(Cycles value)
@@ -138,7 +144,7 @@ struct FracCycles
 	Cycles ceil() const
 	{
 		Cycles shift = FracCycles::fracBits();
-		Cycles align = (1 << shift) - 1;
+		Cycles align = (1ULL << shift) - 1;
 		return (m_cycles + align) >> shift;
 	}
 

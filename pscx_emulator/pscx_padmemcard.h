@@ -9,14 +9,14 @@
 #include "pscx_interrupts.h"
 
 // Identifies the tagret of the serial communication, either the gamepad/memory card port 0 or 1.
-enum Target
+enum class Target
 {
 	TARGET_PAD_MEMCARD1 = 0,
 	TARGET_PAD_MEMCARD2 = 1
 };
 
 // Controller transaction state machine.
-enum BusState
+enum class BusState
 {
 	// Bus is idle.
 	BUS_STATE_IDLE,
@@ -42,7 +42,7 @@ struct PadMemCard
 	void sync(TimeKeeper& timeKeeper, InterruptState& irqState);
 
 	// Return a mutable reference to the gamepad profiles being used.
-	std::vector<Profile*> getPadProfiles();
+	std::vector<Profile*> getPadProfiles() const;
 
 	void sendCommand(TimeKeeper& timeKeeper, uint8_t cmd);
 
